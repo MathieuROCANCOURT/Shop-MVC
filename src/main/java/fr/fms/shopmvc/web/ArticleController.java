@@ -16,8 +16,11 @@ public class ArticleController {
     }
 
     @GetMapping("/index")
-    public String index(Model model, @RequestParam(name="page", defaultValue = "0") int page) {
-        model.addAttribute("articleList", articleRepository.findAll(PageRequest.of(page, 5)));
+    public String index(Model model,
+                        @RequestParam(name = "page", defaultValue = "0") int page,
+                        @RequestParam(name = "keyword", defaultValue = "") String keyword) {
+        model.addAttribute("keyword", keyword);
+        model.addAttribute("articleList", articleRepository.searchArticleByNameContainingIgnoreCase(keyword, PageRequest.of(page, 5)));
 
         return "articles";
     }
