@@ -1,12 +1,11 @@
 package fr.fms.shopmvc.web;
 
 import fr.fms.shopmvc.dao.ArticleRepository;
-import fr.fms.shopmvc.entities.Article;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
-
-import java.util.List;
+import org.springframework.web.bind.annotation.RequestParam;
 
 @Controller
 public class ArticleController {
@@ -17,9 +16,8 @@ public class ArticleController {
     }
 
     @GetMapping("/index")
-    public String index(Model model) {
-        List<Article> articleList = articleRepository.findAll();
-        model.addAttribute("articleList", articleList);
+    public String index(Model model, @RequestParam(name="page", defaultValue = "0") int page) {
+        model.addAttribute("articleList", articleRepository.findAll(PageRequest.of(page, 5)));
 
         return "articles";
     }
