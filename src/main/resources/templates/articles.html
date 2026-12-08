@@ -54,13 +54,32 @@
         </table>
         <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
             <p class="small text-body-secondary mb-0" id="btb-paged-summary" aria-live="polite">Showing 1 to 5 of 15</p>
-            <nav aria-label="Pages d'article">
+            <nav th:if="${articleList.getTotalPages() > 0}" aria-label="Pages d'article">
                 <ul class="pagination pagination-sm mb-0">
-                    <li class="page-item disabled"><a class="page-link" href="#" data-btb-page="prev" aria-disabled="true" aria-label="Previous page"><i class="bi bi-chevron-left" aria-hidden="true"></i></a></li>
-                    <li class="page-item active"><a class="page-link" href="#" data-btb-page="1" aria-current="page">1</a></li>
-                    <li class="page-item"><a class="page-link" href="#" data-btb-page="2">2</a></li>
-                    <li class="page-item"><a class="page-link" href="#" data-btb-page="3">3</a></li>
-                    <li class="page-item"><a class="page-link" href="#" data-btb-page="next" aria-label="Next page"><i class="bi bi-chevron-right" aria-hidden="true"></i></a></li>
+                    <li class="page-item"
+                        th:classappend="${articleList.first} ? 'disabled'">
+                        <a class="page-link"
+                           th:href="@{/index(page=${articleList.number - 1})}"
+                           aria-label="Previous page">
+                            <i class="bi bi-chevron-left" aria-hidden="true">«</i>
+                        </a>
+                    </li>
+                    <li th:each="i: ${#numbers.sequence(0, articleList.getTotalPages() - 1)}"
+                        th:classappend="${i == articleList.getNumber()} ? 'active' : ''">
+                        <a class="page-link"
+                           th:href="@{/index(page=${i})}"
+                           th:text="${i + 1}">
+                        </a>
+                    </li>
+                    <li class="page-item"
+                        th:classappend="${articleList.last} ? 'disabled'">
+                        <a class="page-link"
+                           th:href="@{/index(page=${articleList.number + 1})}"
+                           aria-label="Next page">
+                            <i class="bi bi-chevron-right" aria-hidden="true">»</i>
+                        </a>
+                    </li>
+
                 </ul>
             </nav>
         </div>
