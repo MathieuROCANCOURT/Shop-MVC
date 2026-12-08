@@ -12,79 +12,87 @@
 <div class="card btb-dir border-0 shadow-sm" id="btb-dir">
     <div class="card-body p-3 p-sm-4">
         <h2 class="h6 mb-3">Liste des articles</h2>
-        <div class="row g-2 mb-2" role="search">
-            <div class="col-sm-7">
-                <label for="btb-dir-q" class="visually-hidden">Search people</label>
-                <div class="input-group">
-                    <span class="input-group-text bg-body"><i class="bi bi-search" aria-hidden="true"></i></span>
-                    <input type="search" class="form-control" id="btb-dir-q" placeholder="Search name or role"
-                           autocomplete="off">
+        <form th:action="@{/index}" method="get">
+            <div class="row g-2 mb-2" role="search">
+                <div class="col-sm-7">
+                    <div class="input-group">
+                        <button type="submit" class="btn btn-outline-primary" th:type="button">
+                            🔍
+                        </button>
+                        <input type="search"
+                               name="keyword"
+                               class="form-control"
+                               placeholder="Rechercher un article..."
+                               th:value="${keyword}"
+                               aria-label="Recherche d'article"
+                               autocomplete="off">
+                    </div>
+                </div>
+                <div class="col-sm-5">
+                    <label for="btb-dir-team" class="visually-hidden">Team</label>
+                    <select class="form-select" id="btb-dir-team">
+                        <option value="all">All teams</option>
+                        <option value="design">Design</option>
+                        <option value="engineering">Engineering</option>
+                        <option value="support">Support</option>
+                    </select>
                 </div>
             </div>
-            <div class="col-sm-5">
-                <label for="btb-dir-team" class="visually-hidden">Team</label>
-                <select class="form-select" id="btb-dir-team">
-                    <option value="all">All teams</option>
-                    <option value="design">Design</option>
-                    <option value="engineering">Engineering</option>
-                    <option value="support">Support</option>
-                </select>
-            </div>
-        </div>
-        <table class="table table-hover align-middle mb-0">
-            <thead>
-            <tr>
-                <th scope="col" aria-sort="ascending">ID</th>
-                <th scope="col">Nom</th>
-                <th scope="col">Marque</th>
-                <th scope="col">Description</th>
-                <th scope="col">Prix</th>
-            </tr>
-            </thead>
-            <tbody class="table-group-divider">
-            <tr th:each="article : ${articleList}">
-                <td th:text="${article.getId()}"></td>
-                <td th:text="${article.getName()}"></td>
-                <td th:text="${article.getBrand()}"></td>
-                <td th:text="${article.getDescription()}"></td>
-                <td th:text="${article.getPrice() + ' €'}"></td>
-            </tr>
-            </tbody>
-        </table>
-        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
-            <p class="small text-body-secondary mb-0" id="btb-paged-summary" aria-live="polite"
-               th:text="${'Article ' + (articleList.getPageable().getPageNumber() * articleList.getPageable().getPageSize() + 1)
+            <table class="table table-hover align-middle mb-0">
+                <thead>
+                <tr>
+                    <th scope="col" aria-sort="ascending">ID</th>
+                    <th scope="col">Nom</th>
+                    <th scope="col">Marque</th>
+                    <th scope="col">Description</th>
+                    <th scope="col">Prix</th>
+                </tr>
+                </thead>
+                <tbody class="table-group-divider">
+                <tr th:each="article : ${articleList.content}">
+                    <td th:text="${article.getId()}"></td>
+                    <td th:text="${article.getName()}"></td>
+                    <td th:text="${article.getBrand()}"></td>
+                    <td th:text="${article.getDescription()}"></td>
+                    <td th:text="${article.getPrice() + ' €'}"></td>
+                </tr>
+                </tbody>
+            </table>
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+                <p class="small text-body-secondary mb-0" id="btb-paged-summary" aria-live="polite"
+                   th:text="${'Article ' + (articleList.isEmpty() ? '0' : articleList.getPageable().getPageNumber() * articleList.getPageable().getPageSize() + 1)
                + ' à ' + (articleList.getPageable().getPageSize() * articleList.getPageable().getPageNumber() + articleList.getNumberOfElements())
                + ' des ' + articleList.getTotalElements()}"></p>
-            <nav th:if="${articleList.getTotalPages() > 0}" aria-label="Pages d'article">
-                <ul class="pagination pagination-sm mb-0">
-                    <li class="page-item"
-                        th:classappend="${articleList.first} ? 'disabled'">
-                        <a class="page-link"
-                           th:href="@{/index(page=${articleList.number - 1})}"
-                           aria-label="Previous page">
-                            <i class="bi bi-chevron-left" aria-hidden="true">«</i>
-                        </a>
-                    </li>
-                    <li th:each="i: ${#numbers.sequence(0, articleList.getTotalPages() - 1)}"
-                        th:classappend="${i == articleList.getNumber()} ? 'active' : ''">
-                        <a class="page-link"
-                           th:href="@{/index(page=${i})}"
-                           th:text="${i + 1}">
-                        </a>
-                    </li>
-                    <li class="page-item"
-                        th:classappend="${articleList.last} ? 'disabled'">
-                        <a class="page-link"
-                           th:href="@{/index(page=${articleList.number + 1})}"
-                           aria-label="Next page">
-                            <i class="bi bi-chevron-right" aria-hidden="true">»</i>
-                        </a>
-                    </li>
+                <nav th:if="${articleList.getTotalPages() > 0}" aria-label="Pages d'article">
+                    <ul class="pagination pagination-sm mb-0">
+                        <li class="page-item"
+                            th:classappend="${articleList.first} ? 'disabled'">
+                            <a class="page-link"
+                               th:href="@{/index(page=${articleList.number - 1}, keyword=${keyword})}"
+                               aria-label="Previous page">
+                                <i class="bi bi-chevron-left" aria-hidden="true">«</i>
+                            </a>
+                        </li>
+                        <li th:each="i: ${#numbers.sequence(0, articleList.getTotalPages() - 1)}"
+                            th:classappend="${i == articleList.getNumber()} ? 'active' : ''">
+                            <a class="page-link"
+                               th:href="@{/index(page=${i}, keyword=${keyword})}"
+                               th:text="${i + 1}">
+                            </a>
+                        </li>
+                        <li class="page-item"
+                            th:classappend="${articleList.last} ? 'disabled'">
+                            <a class="page-link"
+                               th:href="@{/index(page=${articleList.number + 1}, keyword=${keyword})}"
+                               aria-label="Next page">
+                                <i class="bi bi-chevron-right" aria-hidden="true">»</i>
+                            </a>
+                        </li>
 
-                </ul>
-            </nav>
-        </div>
+                    </ul>
+                </nav>
+            </div>
+        </form>
     </div>
 </div>
 </body>
