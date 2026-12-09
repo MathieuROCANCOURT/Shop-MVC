@@ -1,6 +1,7 @@
 package fr.fms.shopmvc.web;
 
 import fr.fms.shopmvc.dao.ArticleRepository;
+import fr.fms.shopmvc.dao.CategoryRepository;
 import fr.fms.shopmvc.entities.Article;
 import jakarta.validation.Valid;
 import org.springframework.data.domain.PageRequest;
@@ -18,18 +19,27 @@ import java.math.BigDecimal;
 @Controller
 public class ArticleController {
     private final ArticleRepository articleRepository;
+    private final CategoryRepository categoryRepository;
 
-    public ArticleController(ArticleRepository articleRepository) {
+    public ArticleController(ArticleRepository articleRepository, CategoryRepository categoryRepository) {
         this.articleRepository = articleRepository;
+        this.categoryRepository = categoryRepository;
     }
 
     @GetMapping("/index")
     public String index(Model model,
                         @RequestParam(name = "page", defaultValue = "0") int page,
-                        @RequestParam(name = "keyword", defaultValue = "") String keyword) {
+                        @RequestParam(name = "keyword", defaultValue = "") String keyword,
+                        @RequestParam(name = "categoryId", defaultValue = "0") long categoryId) {
         model.addAttribute("keyword", keyword);
-        model.addAttribute("articleList", articleRepository.searchArticleByNameContainingIgnoreCase(keyword, PageRequest.of(page, 5)));
+        model.addAttribute("categoryId", categoryId);
 
+        if (categoryId == 0) {
+            model.addAttribute("articleList", articleRepository.searchArticleByNameContainingIgnoreCase(keyword, PageRequest.of(page, 5)));
+        } else {
+            model.addAttribute("articleList", articleRepository.searchArticleByNameContainingIgnoreCaseAndCategory_Id(keyword, categoryId, PageRequest.of(page, 5)));
+        }
+        model.addAttribute("categoryList", categoryRepository.findAll());
         return "articles";
     }
 
