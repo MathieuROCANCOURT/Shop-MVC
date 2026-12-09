@@ -14,14 +14,16 @@
             <label for="name" class="form-label">
                 Nom
             </label>
-            <input id="name" type="text" class="form-control" th:field="*{name}" th:errorclass="is-invalid" placeholder="Samsung S94">
+            <input id="name" type="text" class="form-control" th:field="*{name}" th:errorclass="is-invalid"
+                   placeholder="Samsung S94">
             <div class="invalid-feedback" th:errors="*{name}"></div>
         </div>
         <div class="form-group">
             <label for="brand" class="form-label">
                 Marque
             </label>
-            <input id="brand" type="text" class="form-control" th:field="*{brand}" th:errorclass="is-invalid" placeholder="Samsung">
+            <input id="brand" type="text" class="form-control" th:field="*{brand}" th:errorclass="is-invalid"
+                   placeholder="Samsung">
             <div class="invalid-feedback" th:errors="*{brand}"></div>
         </div>
         <div class="form-group">
@@ -35,9 +37,10 @@
         <div class="form-group">
             <label for="price" class="form-label">
                 Prix (en €)
-                <input id="price" type="number" step="0.01" class="form-control" th:field="*{price}" th:errorclass="is-invalid">
-                <div class="invalid-feedback" th:errors="*{price}"></div>
             </label>
+            <input id="price" type="number" step="0.01" class="form-control" th:field="*{price}"
+                   th:errorclass="is-invalid">
+            <div class="invalid-feedback" th:errors="*{price}"></div>
         </div>
         <button type="submit" class="btn btn-primary">
             Enregistrer
