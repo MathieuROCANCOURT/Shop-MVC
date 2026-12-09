@@ -1,10 +1,12 @@
 package fr.fms.shopmvc.web;
 
 import fr.fms.shopmvc.dao.ArticleRepository;
+import fr.fms.shopmvc.entities.Article;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
@@ -33,6 +35,13 @@ public class ArticleController {
 
         return "addarticle";
     }
+
+    @PostMapping("/savearticle")
+    public String saveArticle(@ModelAttribute("article") Article article) {
+        articleRepository.save(article);
+        return "redirect:/index";
+    }
+
 
     @PostMapping("/delete")
     public String deleteArticle(@RequestParam("id") Long id,
