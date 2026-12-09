@@ -19,6 +19,7 @@ public class Category {
     private long id;
     @NotBlank(message = "Le nom de la catégorie est obligatoire")
     @Size(min = 1, max = 100, message = "Le nom doit contenir entre 1 et 100 caractères.")
+    @UniqueElements
     private String name;
 
     @OneToMany(mappedBy = "category")
