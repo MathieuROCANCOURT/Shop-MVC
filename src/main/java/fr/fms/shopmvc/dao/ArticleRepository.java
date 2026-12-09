@@ -17,5 +17,7 @@ public interface ArticleRepository extends JpaRepository<Article, Long> {
 
     Page<Article> searchArticleByNameContainingIgnoreCase(String name, Pageable pageable);
 
+    Page<Article> searchArticleByNameContainingIgnoreCaseAndCategory_Id(String name, long categoryId, Pageable pageable);
+
     void deleteById(long id);
 }
