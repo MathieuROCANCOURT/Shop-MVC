@@ -27,6 +27,13 @@ public class ArticleController {
         return "articles";
     }
 
+    @GetMapping("/addarticle")
+    public String addArticle(Model model) {
+        model.addAttribute("article", new Article());
+
+        return "addarticle";
+    }
+
     @PostMapping("/delete")
     public String deleteArticle(@RequestParam("id") Long id,
                                 @RequestParam(name = "page", defaultValue = "0") int page,
