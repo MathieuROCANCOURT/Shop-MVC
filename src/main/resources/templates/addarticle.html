@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+    <title>Ajouter un article</title>
+</head>
+<body>
+<main layout:fragment="content">
+    <form th:action="@{/savearticle}"
+          th:object="${article}"
+          method="post">
+        <div class="form-group">
+            <label for="name" class="form-label">
+                Nom
+            </label>
+            <input id="name" type="text" class="form-control" th:field="*{name}" placeholder="Samsung S94">
+        </div>
+        <div class="form-group">
+            <label for="brand" class="form-label">
+                Marque
+            </label>
+            <input id="brand" type="text" class="form-control" th:field="*{brand}" placeholder="Samsung">
+        </div>
+        <div class="form-group">
+            <label for="description" class="form-label">
+                Description
+            </label>
+            <input id="description" type="text" class="form-control" th:field="*{description}"
+                   placeholder="Plus de détail">
+        </div>
+        <div class="form-group">
+            <label for="price" class="form-label">
+                Prix (en €)
+                <input id="price" type="number" step="0.01" class="form-control" th:field="*{price}">
+            </label>
+        </div>
+        <button type="submit" class="btn btn-primary">
+            Enregistrer
+        </button>
+    </form>
+</main>
+
+</body>
+</html>
