@@ -27,12 +27,20 @@
                         </div>
                     </div>
                     <div class="col-sm-5">
-                        <label for="btb-dir-team" class="visually-hidden">Team</label>
-                        <select class="form-select" id="btb-dir-team">
-                            <option value="all">All teams</option>
-                            <option value="design">Design</option>
-                            <option value="engineering">Engineering</option>
-                            <option value="support">Support</option>
+                        <label for="categoryId" class="visually-hidden">Catégorie</label>
+                        <select class="form-select"
+                                id="categoryId"
+                                name="categoryId"
+                                onchange="this.form.submit()">
+                            <option value="0"
+                                    th:selected="${categoryId == 0}">Tous les catégories
+                            </option>
+                            <option th:each="category: ${categoryList}"
+                                    th:value="${category.getId()}"
+                                    th:text="${category.getName()}"
+                                    th:selected="${category.getId() == categoryId}"
+                            >
+                            </option>
                         </select>
                     </div>
                 </div>
@@ -75,7 +83,7 @@
                         <li class="page-item"
                             th:classappend="${articleList.first} ? 'disabled'">
                             <a class="page-link"
-                               th:href="@{/index(page=${articleList.number - 1}, keyword=${keyword})}"
+                               th:href="@{/index(page=${articleList.number - 1}, keyword=${keyword}, categoryId=${categoryId})}"
                                aria-label="Previous page">
                                 <i class="bi bi-chevron-left" aria-hidden="true">«</i>
                             </a>
@@ -83,14 +91,14 @@
                         <li th:each="i: ${#numbers.sequence(0, articleList.getTotalPages() - 1)}"
                             th:classappend="${i == articleList.getNumber()} ? 'active' : ''">
                             <a class="page-link"
-                               th:href="@{/index(page=${i}, keyword=${keyword})}"
+                               th:href="@{/index(page=${i}, keyword=${keyword}, categoryId=${categoryId})}"
                                th:text="${i + 1}">
                             </a>
                         </li>
                         <li class="page-item"
                             th:classappend="${articleList.last} ? 'disabled'">
                             <a class="page-link"
-                               th:href="@{/index(page=${articleList.number + 1}, keyword=${keyword})}"
+                               th:href="@{/index(page=${articleList.number + 1}, keyword=${keyword}, categoryId=${categoryId})}"
                                aria-label="Next page">
                                 <i class="bi bi-chevron-right" aria-hidden="true">»</i>
                             </a>
