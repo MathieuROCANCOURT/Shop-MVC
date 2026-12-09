@@ -2,14 +2,18 @@ package fr.fms.shopmvc.web;
 
 import fr.fms.shopmvc.dao.ArticleRepository;
 import fr.fms.shopmvc.entities.Article;
+import jakarta.validation.Valid;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+
+import java.math.BigDecimal;
 
 @Controller
 public class ArticleController {
@@ -39,7 +43,11 @@ public class ArticleController {
     }
 
     @PostMapping("/savearticle")
-    public String saveArticle(@ModelAttribute("article") Article article) {
+    public String saveArticle(@ModelAttribute("article") @Valid Article article, BindingResult bindingResult) {
+        if (bindingResult.hasErrors()) {
+            return "addarticle";
+        }
+
         articleRepository.save(article);
         return "redirect:/index";
     }
