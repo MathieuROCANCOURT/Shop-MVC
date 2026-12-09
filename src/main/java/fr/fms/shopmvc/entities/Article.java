@@ -1,9 +1,6 @@
 package fr.fms.shopmvc.entities;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 import jakarta.validation.constraints.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -30,4 +27,7 @@ public class Article {
     @DecimalMin(value = "0.0", inclusive = false, message = "La valeur doit être positif.")
     @Digits(integer = 8, fraction = 2, message = "La valeur maximale est 99999999,99 €")
     private BigDecimal price;
+    @NotNull(message = "La catégorie ne peut pas être vide.")
+    @ManyToOne
+    private Category category;
 }
