@@ -31,7 +31,9 @@ public class ArticleController {
 
     @GetMapping("/addarticle")
     public String addArticle(Model model) {
-        model.addAttribute("article", new Article());
+        Article article = new Article();
+        article.setPrice(new BigDecimal(10));
+        model.addAttribute("article", article);
 
         return "addarticle";
     }
