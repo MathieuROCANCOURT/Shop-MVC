@@ -38,29 +38,38 @@
                     </select>
                 </div>
             </div>
-            <table class="table table-hover align-middle mb-0">
-                <thead>
-                <tr>
-                    <th scope="col" aria-sort="ascending">ID</th>
-                    <th scope="col">Nom</th>
-                    <th scope="col">Marque</th>
-                    <th scope="col">Description</th>
-                    <th scope="col">Prix</th>
-                </tr>
-                </thead>
-                <tbody class="table-group-divider">
-                <tr th:each="article : ${articleList.content}">
-                    <td th:text="${article.getId()}"></td>
-                    <td th:text="${article.getName()}"></td>
-                    <td th:text="${article.getBrand()}"></td>
-                    <td th:text="${article.getDescription()}"></td>
-                    <td th:text="${article.getPrice() + ' €'}"></td>
-                </tr>
-                </tbody>
-            </table>
-            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
-                <p class="small text-body-secondary mb-0" id="btb-paged-summary" aria-live="polite"
-                   th:text="${'Article ' + (articleList.isEmpty() ? '0' : articleList.getPageable().getPageNumber() * articleList.getPageable().getPageSize() + 1)
+        </form>
+        <table class="table table-hover align-middle mb-0">
+            <thead>
+            <tr>
+                <th scope="col" aria-sort="ascending">ID</th>
+                <th scope="col">Nom</th>
+                <th scope="col">Marque</th>
+                <th scope="col">Description</th>
+                <th scope="col">Prix</th>
+            </tr>
+            </thead>
+            <tbody class="table-group-divider">
+            <tr th:each="article : ${articleList.content}">
+                <td th:text="${article.getId()}"></td>
+                <td th:text="${article.getName()}"></td>
+                <td th:text="${article.getBrand()}"></td>
+                <td th:text="${article.getDescription()}"></td>
+                <td th:text="${article.getPrice() + ' €'}"></td>
+                <td>
+                    <form th:action="@{/delete}" method="post">
+                        <input type="hidden" name="id" th:value="${article.id}">
+                        <input type="hidden" name="page" th:value="${articleList.number}">
+                        <input type="hidden" name="keyword" th:value="${keyword}">
+                        <button type="submit" class="btn btn-danger">Supprimer</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+            <p class="small text-body-secondary mb-0" id="btb-paged-summary" aria-live="polite"
+               th:text="${'Article ' + (articleList.isEmpty() ? '0' : articleList.getPageable().getPageNumber() * articleList.getPageable().getPageSize() + 1)
                + ' à ' + (articleList.getPageable().getPageSize() * articleList.getPageable().getPageNumber() + articleList.getNumberOfElements())
                + ' des ' + articleList.getTotalElements()}"></p>
             <nav th:if="${articleList.getTotalPages() > 0}" aria-label="Pages d'article">
