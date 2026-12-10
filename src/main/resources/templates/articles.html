@@ -131,6 +131,13 @@
                     </ul>
                 </nav>
             </div>
+
+            <form th:action="@{/command}" method="get">
+                <button type="submit" class="btn btn-primary btn-rounded d-block mx-auto mt-4"
+                        th:classappend="${commandList.first} ? 'disabled'">
+                    Passer la commande
+                </button>
+            </form>
         </div>
     </div>
 </main>
