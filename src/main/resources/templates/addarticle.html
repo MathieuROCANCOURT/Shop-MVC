@@ -3,7 +3,7 @@
       xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
       layout:decorate="~{layout}">
 <head>
-    <title>Ajouter un article</title>
+    <title th:text="${article.id != null} ? 'Modifier un article' : 'Ajouter un article'"></title>
 </head>
 <body>
 <main layout:fragment="content">
@@ -11,6 +11,7 @@
           th:object="${article}"
           method="post">
         <div class="form-group">
+            <input id="id" type="hidden" th:field="*{id}">
             <label for="name" class="form-label">
                 Nom
             </label>
@@ -38,9 +39,22 @@
             <label for="price" class="form-label">
                 Prix (en €)
             </label>
-            <input id="price" type="number" step="0.01" class="form-control" th:field="*{price}"
+            <input id="price" type="number" step="0.01" class="custom-range m-2" th:field="*{price}"
                    th:errorclass="is-invalid">
             <div class="invalid-feedback" th:errors="*{price}"></div>
+        </div>
+        <div class="form-group">
+            <label for="categoryId" class="form-label">Catégorie</label>
+            <select class="form-select form-control"
+                    id="categoryId"
+                    name="categoryId"
+                    data-th-default="*{category.getId()}">
+                <option th:each="category: ${categoryList}"
+                        th:value="${category.getId()}"
+                        th:text="${category.getName()}"
+                >
+                </option>
+            </select>
         </div>
         <button type="submit" class="btn btn-primary">
             Enregistrer
