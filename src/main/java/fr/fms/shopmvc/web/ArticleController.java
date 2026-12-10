@@ -28,6 +28,7 @@ public class ArticleController {
     private static final String CATEGORY_LIST_STRING = "categoryList";
     private static final String CATEGORY_ID_STRING = "categoryId";
     private static final String KEYWORD_STRING = "keyword";
+    private static final String ARTICLE_LIST_STRING = "articleList";
 
     private final ArticleRepository articleRepository;
     private final CategoryRepository categoryRepository;
@@ -45,9 +46,9 @@ public class ArticleController {
                         @RequestParam(name = KEYWORD_STRING, defaultValue = "") String keyword,
                         @RequestParam(name = CATEGORY_ID_STRING, defaultValue = "0") long categoryId) {
         if (categoryId == 0) {
-            model.addAttribute("articleList", articleRepository.searchArticleByNameContainingIgnoreCase(keyword, PageRequest.of(page, 5)));
+            model.addAttribute(ARTICLE_LIST_STRING, articleRepository.searchArticleByNameContainingIgnoreCase(keyword, PageRequest.of(page, 5)));
         } else {
-            model.addAttribute("articleList", articleRepository.searchArticleByNameContainingIgnoreCaseAndCategory_Id(keyword, categoryId, PageRequest.of(page, 5)));
+            model.addAttribute(ARTICLE_LIST_STRING, articleRepository.searchArticleByNameContainingIgnoreCaseAndCategory_Id(keyword, categoryId, PageRequest.of(page, 5)));
         }
 
         model.addAttribute(KEYWORD_STRING, keyword);
@@ -145,8 +146,9 @@ public class ArticleController {
         return INDEX_PAGE_REDIRECTION;
     }
 
-    @GetMapping("/commnd")
-    public String command() {
+    @GetMapping("/command")
+    public String command(Model model) {
+        model.addAttribute(ARTICLE_LIST_STRING, commandRepository.findAll().getFirst().getArticles());
         return "command";
     }
 }
