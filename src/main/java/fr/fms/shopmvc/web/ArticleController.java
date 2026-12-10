@@ -22,9 +22,13 @@ import java.util.List;
 
 @Controller
 public class ArticleController {
-    private static final String CATEGORY_LIST_STRING = "categoryList";
     private static final String INDEX_PAGE_REDIRECTION = "redirect:/index";
     private static final String ADD_ARTICLE = "addarticle";
+
+    private static final String CATEGORY_LIST_STRING = "categoryList";
+    private static final String CATEGORY_ID_STRING = "categoryId";
+    private static final String KEYWORD_STRING = "keyword";
+
     private final ArticleRepository articleRepository;
     private final CategoryRepository categoryRepository;
     private final CommandRepository commandRepository;
@@ -38,10 +42,10 @@ public class ArticleController {
     @GetMapping("/index")
     public String index(Model model,
                         @RequestParam(name = "page", defaultValue = "0") int page,
-                        @RequestParam(name = "keyword", defaultValue = "") String keyword,
-                        @RequestParam(name = "categoryId", defaultValue = "0") long categoryId) {
-        model.addAttribute("keyword", keyword);
-        model.addAttribute("categoryId", categoryId);
+                        @RequestParam(name = KEYWORD_STRING, defaultValue = "") String keyword,
+                        @RequestParam(name = CATEGORY_ID_STRING, defaultValue = "0") long categoryId) {
+        model.addAttribute(KEYWORD_STRING, keyword);
+        model.addAttribute(CATEGORY_ID_STRING, categoryId);
 
         if (categoryId == 0) {
             model.addAttribute("articleList", articleRepository.searchArticleByNameContainingIgnoreCase(keyword, PageRequest.of(page, 5)));
@@ -56,7 +60,7 @@ public class ArticleController {
     public String addArticle(Model model) {
         ArticleDto articleDto = new ArticleDto();
         articleDto.setPrice(BigDecimal.TEN);
-        
+
         model.addAttribute("article", articleDto);
         model.addAttribute(CATEGORY_LIST_STRING, categoryRepository.findAll());
 
@@ -101,12 +105,14 @@ public class ArticleController {
     @PostMapping("/delete")
     public String deleteArticle(@RequestParam("id") Long id,
                                 @RequestParam(name = "page", defaultValue = "0") int page,
-                                @RequestParam(name = "keyword", defaultValue = "") String keyword,
+                                @RequestParam(name = KEYWORD_STRING, defaultValue = "") String keyword,
+                                @RequestParam(name = CATEGORY_ID_STRING, defaultValue = "0") long categoryId,
                                 RedirectAttributes redirectAttributes) {
         articleRepository.deleteById(id);
 
         redirectAttributes.addAttribute("page", page);
-        redirectAttributes.addAttribute("keyword", keyword);
+        redirectAttributes.addAttribute(KEYWORD_STRING, keyword);
+        redirectAttributes.addAttribute(CATEGORY_ID_STRING, categoryId);
 
         return INDEX_PAGE_REDIRECTION;
     }
