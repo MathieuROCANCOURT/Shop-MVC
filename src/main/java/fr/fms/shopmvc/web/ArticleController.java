@@ -2,8 +2,10 @@ package fr.fms.shopmvc.web;
 
 import fr.fms.shopmvc.dao.ArticleRepository;
 import fr.fms.shopmvc.dao.CategoryRepository;
+import fr.fms.shopmvc.dao.CommandRepository;
 import fr.fms.shopmvc.dto.ArticleDto;
 import fr.fms.shopmvc.entities.Article;
+import fr.fms.shopmvc.entities.Command;
 import jakarta.validation.Valid;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Controller;
@@ -16,6 +18,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import java.math.BigDecimal;
+import java.util.List;
 
 @Controller
 public class ArticleController {
@@ -24,10 +27,12 @@ public class ArticleController {
     private static final String ADD_ARTICLE = "addarticle";
     private final ArticleRepository articleRepository;
     private final CategoryRepository categoryRepository;
+    private final CommandRepository commandRepository;
 
-    public ArticleController(ArticleRepository articleRepository, CategoryRepository categoryRepository) {
+    public ArticleController(ArticleRepository articleRepository, CategoryRepository categoryRepository, CommandRepository commandRepository) {
         this.articleRepository = articleRepository;
         this.categoryRepository = categoryRepository;
+        this.commandRepository = commandRepository;
     }
 
     @GetMapping("/index")
