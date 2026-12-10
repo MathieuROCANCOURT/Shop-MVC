@@ -105,4 +105,30 @@ public class ArticleController {
 
         return INDEX_PAGE_REDIRECTION;
     }
+
+    @PostMapping("/addbasket")
+    public String addBasket(@RequestParam("id") Long id,
+                            @RequestParam(name = "page", defaultValue = "0") int page,
+                            @RequestParam(name = KEYWORD_STRING, defaultValue = "") String keyword,
+                            @RequestParam(name = CATEGORY_ID_STRING, defaultValue = "0") long categoryId,
+                            RedirectAttributes redirectAttributes) {
+        Article article = articleRepository.findById(id).orElseThrow();
+        Command command;
+
+        if (commandRepository.findAll().isEmpty()) {
+            command = new Command();
+            command.setArticles(List.of(article));
+        } else {
+            command = commandRepository.findAll().getFirst();
+            command.getArticles().add(article);
+        }
+
+        commandRepository.save(command);
+
+        redirectAttributes.addAttribute("page", page);
+        redirectAttributes.addAttribute(KEYWORD_STRING, keyword);
+        redirectAttributes.addAttribute(CATEGORY_ID_STRING, categoryId);
+
+        return INDEX_PAGE_REDIRECTION;
+    }
 }
