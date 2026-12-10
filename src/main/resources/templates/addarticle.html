@@ -48,7 +48,7 @@
             <select class="form-select form-control"
                     id="categoryId"
                     name="categoryId"
-                    data-th-default="*{category.getId()}">
+                    th:field="*{categoryId}">
                 <option th:each="category: ${categoryList}"
                         th:value="${category.getId()}"
                         th:text="${category.getName()}"
