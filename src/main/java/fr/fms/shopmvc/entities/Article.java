@@ -20,7 +20,7 @@ public class Article {
     @Size(min = 1, max = 100, message = "Le nom doit contenir entre 1 et 100 caractères.")
     private String name;
     @NotBlank(message = "Le marque est obligatoire")
-    @Size(min = 1, max = 50, message = "Le nom doit contenir entre 1 et 100 caractères.")
+    @Size(min = 1, max = 50, message = "Le nom doit contenir entre 1 et 50 caractères.")
     private String brand;
     private String description;
     @NotNull(message = "Le prix est obligatoire.")
