@@ -63,6 +63,16 @@
                     <td th:text="${article.getDescription()}"></td>
                     <td th:text="${article.getPrice() + ' €'}"></td>
                     <td>
+                        <form th:action="@{/addBasket}" method="post">
+                            <input type="hidden" name="id" th:value="${article.id}">
+                            <input type="hidden" name="page" th:value="${articleList.number}">
+                            <input type="hidden" name="keyword" th:value="${keyword}">
+                            <button type="submit" class="btn btn-outline-dark btn-rounded">
+                                <i class="bi bi-cart2"> Ajouter au panier</i>
+                            </button>
+                        </form>
+                    </td>
+                    <td>
                         <form th:action="@{/delete}" method="post">
                             <input type="hidden" name="id" th:value="${article.id}">
                             <input type="hidden" name="page" th:value="${articleList.number}">
