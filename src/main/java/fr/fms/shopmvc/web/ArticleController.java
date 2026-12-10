@@ -44,15 +44,17 @@ public class ArticleController {
                         @RequestParam(name = "page", defaultValue = "0") int page,
                         @RequestParam(name = KEYWORD_STRING, defaultValue = "") String keyword,
                         @RequestParam(name = CATEGORY_ID_STRING, defaultValue = "0") long categoryId) {
-        model.addAttribute(KEYWORD_STRING, keyword);
-        model.addAttribute(CATEGORY_ID_STRING, categoryId);
-
         if (categoryId == 0) {
             model.addAttribute("articleList", articleRepository.searchArticleByNameContainingIgnoreCase(keyword, PageRequest.of(page, 5)));
         } else {
             model.addAttribute("articleList", articleRepository.searchArticleByNameContainingIgnoreCaseAndCategory_Id(keyword, categoryId, PageRequest.of(page, 5)));
         }
+
+        model.addAttribute(KEYWORD_STRING, keyword);
+        model.addAttribute(CATEGORY_ID_STRING, categoryId);
         model.addAttribute(CATEGORY_LIST_STRING, categoryRepository.findAll());
+        model.addAttribute("numberArticleCommand", commandRepository.findAll().getFirst().getArticles().toArray().length);
+
         return "articles";
     }
 
@@ -141,5 +143,10 @@ public class ArticleController {
         redirectAttributes.addAttribute(CATEGORY_ID_STRING, categoryId);
 
         return INDEX_PAGE_REDIRECTION;
+    }
+
+    @GetMapping("/commnd")
+    public String command() {
+        return "command";
     }
 }
