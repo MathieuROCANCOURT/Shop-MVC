@@ -134,7 +134,7 @@
 
             <form th:action="@{/command}" method="get">
                 <button type="submit" class="btn btn-primary btn-rounded d-block mx-auto mt-4"
-                        th:classappend="${commandList.first} ? 'disabled'">
+                        th:classappend="${numberArticleCommand == 0} ? 'disabled'">
                     Passer la commande
                 </button>
             </form>
