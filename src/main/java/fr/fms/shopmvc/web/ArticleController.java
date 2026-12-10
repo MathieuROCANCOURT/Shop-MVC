@@ -2,6 +2,7 @@ package fr.fms.shopmvc.web;
 
 import fr.fms.shopmvc.dao.ArticleRepository;
 import fr.fms.shopmvc.dao.CategoryRepository;
+import fr.fms.shopmvc.dto.ArticleDto;
 import fr.fms.shopmvc.entities.Article;
 import jakarta.validation.Valid;
 import org.springframework.data.domain.PageRequest;
@@ -50,6 +51,22 @@ public class ArticleController {
         model.addAttribute("article", article);
 
         return "addarticle";
+    }
+
+    @GetMapping("/editarticle")
+    public String editArticle(@RequestParam("id") long id, Model model) {
+        Article article = articleRepository.findById(id).orElseThrow();
+
+        model.addAttribute("article", new ArticleDto(
+                article.getId(),
+                article.getName(),
+                article.getBrand(),
+                article.getDescription(),
+                article.getPrice(),
+                article.getCategory().getId()));
+        model.addAttribute(CATEGORY_LIST_STRING, categoryRepository.findAll());
+
+        return ADD_ARTICLE;
     }
 
     @PostMapping("/savearticle")
