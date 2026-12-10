@@ -70,6 +70,12 @@
                             <button type="submit" class="btn btn-danger">Supprimer</button>
                         </form>
                     </td>
+                    <td>
+                        <form th:action="@{/editarticle}" method="get">
+                            <input type="hidden" name="id" th:value="${article.getId()}">
+                            <button type="submit" class="btn btn-secondary">Edit</button>
+                        </form>
+                    </td>
                 </tr>
                 </tbody>
             </table>
