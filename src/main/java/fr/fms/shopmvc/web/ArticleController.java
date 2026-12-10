@@ -19,6 +19,9 @@ import java.math.BigDecimal;
 
 @Controller
 public class ArticleController {
+    private static final String CATEGORY_LIST_STRING = "categoryList";
+    private static final String INDEX_PAGE_REDIRECTION = "redirect:/index";
+    private static final String ADD_ARTICLE = "addarticle";
     private final ArticleRepository articleRepository;
     private final CategoryRepository categoryRepository;
 
@@ -40,17 +43,19 @@ public class ArticleController {
         } else {
             model.addAttribute("articleList", articleRepository.searchArticleByNameContainingIgnoreCaseAndCategory_Id(keyword, categoryId, PageRequest.of(page, 5)));
         }
-        model.addAttribute("categoryList", categoryRepository.findAll());
+        model.addAttribute(CATEGORY_LIST_STRING, categoryRepository.findAll());
         return "articles";
     }
 
     @GetMapping("/addarticle")
     public String addArticle(Model model) {
-        Article article = new Article();
-        article.setPrice(new BigDecimal(10));
-        model.addAttribute("article", article);
+        ArticleDto articleDto = new ArticleDto();
+        articleDto.setPrice(BigDecimal.TEN);
+        
+        model.addAttribute("article", articleDto);
+        model.addAttribute(CATEGORY_LIST_STRING, categoryRepository.findAll());
 
-        return "addarticle";
+        return ADD_ARTICLE;
     }
 
     @GetMapping("/editarticle")
@@ -70,13 +75,21 @@ public class ArticleController {
     }
 
     @PostMapping("/savearticle")
-    public String saveArticle(@ModelAttribute("article") @Valid Article article, BindingResult bindingResult) {
+    public String saveArticle(@ModelAttribute("article") @Valid ArticleDto articleDto, BindingResult bindingResult, Model model) {
         if (bindingResult.hasErrors()) {
-            return "addarticle";
+            model.addAttribute(CATEGORY_LIST_STRING, categoryRepository.findAll());
+            return ADD_ARTICLE;
         }
 
-        articleRepository.save(article);
-        return "redirect:/index";
+        articleRepository.save(new Article(
+                articleDto.getId(),
+                articleDto.getName(),
+                articleDto.getBrand(),
+                articleDto.getDescription(),
+                articleDto.getPrice(),
+                categoryRepository.findById(articleDto.getCategoryId()).orElseThrow()
+        ));
+        return INDEX_PAGE_REDIRECTION;
     }
 
 
@@ -90,6 +103,6 @@ public class ArticleController {
         redirectAttributes.addAttribute("page", page);
         redirectAttributes.addAttribute("keyword", keyword);
 
-        return "redirect:/index";
+        return INDEX_PAGE_REDIRECTION;
     }
 }
