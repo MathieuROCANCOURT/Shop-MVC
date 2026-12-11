@@ -24,7 +24,6 @@ import java.util.List;
 public class ArticleController {
     private static final String INDEX_PAGE_REDIRECTION = "redirect:/index";
     private static final String ADD_ARTICLE = "addarticle";
-
     private static final String CATEGORY_LIST_STRING = "categoryList";
     private static final String CATEGORY_ID_STRING = "categoryId";
     private static final String KEYWORD_STRING = "keyword";
@@ -148,7 +147,16 @@ public class ArticleController {
 
     @GetMapping("/command")
     public String command(Model model) {
-        model.addAttribute(ARTICLE_LIST_STRING, commandRepository.findAll().getFirst().getArticles());
+        List<Article> listArticle = commandRepository.findAll().getFirst().getArticles();
+
+        BigDecimal total = BigDecimal.ZERO;
+        for (Article article: listArticle) {
+            total = total.add(article.getPrice());
+        }
+
+        model.addAttribute(ARTICLE_LIST_STRING, listArticle);
+        model.addAttribute("total", total);
+
         return "command";
     }
 }
