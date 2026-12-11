@@ -39,6 +39,7 @@
                 </tr>
                 </tbody>
             </table>
+            <p>Total de la commande: <b th:text="${total} + ' €'"></b></p>
 
             <form th:action="@{/command}" method="get">
                 <button type="submit" class="btn btn-primary btn-rounded d-block mx-auto mt-4"
