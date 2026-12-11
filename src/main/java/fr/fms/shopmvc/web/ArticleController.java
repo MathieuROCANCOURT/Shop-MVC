@@ -18,6 +18,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import java.math.BigDecimal;
+import java.util.ArrayList;
 import java.util.List;
 
 @Controller
@@ -158,6 +159,17 @@ public class ArticleController {
         model.addAttribute("total", total);
 
         return "command";
+    }
+
+    @PostMapping("/validCommand")
+    public String validCommand() {
+        Command command = commandRepository.findAll().getFirst();
+
+        command.setArticles(new ArrayList<Article>());
+
+        commandRepository.save(command);
+
+        return "redirect:index";
     }
 
     @PostMapping("/deleteCommand")
