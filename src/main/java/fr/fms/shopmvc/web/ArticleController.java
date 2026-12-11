@@ -159,4 +159,16 @@ public class ArticleController {
 
         return "command";
     }
+
+    @PostMapping("/deleteCommand")
+    public String deleteAnArticleCommand(@RequestParam("id") long id) {
+        Command command = commandRepository.findAll().getFirst();
+
+        List<Article> articleList = command.getArticles();
+        articleList.remove(articleRepository.findById(id).orElseThrow());
+
+        commandRepository.save(command);
+
+        return "redirect:command";
+    }
 }
