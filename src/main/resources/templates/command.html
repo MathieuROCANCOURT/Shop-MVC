@@ -41,7 +41,7 @@
             </table>
             <p>Total de la commande: <b th:text="${total} + ' €'"></b></p>
 
-            <form th:action="@{/command}" method="get">
+            <form th:action="@{/validCommand}" method="post">
                 <button type="submit" class="btn btn-primary btn-rounded d-block mx-auto mt-4"
                         th:classappend="${articleList.isEmpty()} ? 'disabled'">
                     Valider la commande
